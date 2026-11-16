@@ -1,8 +1,30 @@
+<div align="center">
+
 # 🩺 Medical RAG Chatbot
 
-An enterprise-ready, context-aware Medical Assistant powered by Retrieval-Augmented Generation (RAG). Built using **LangChain**, **Groq (OpenAI GPT-OSS 20B)**, **Pinecone Vector DB**, and **BAAI/bge-small-en-v1.5** embeddings, containerized with **Docker**, and deployed on **Google Cloud Run** (`asia-south2`).
+An end-to-end, context-aware Medical Assistant powered by Retrieval-Augmented Generation (RAG). Built using **LangChain**, **Groq (OpenAI GPT-OSS 20B)**, **Pinecone Vector DB**, and **BAAI/bge-small-en-v1.5** embeddings, containerized with **Docker**, and deployed on **Google Cloud Run** (`asia-south2`).
 
-🌐 **[Launch Live Application](https://medical-chatbot-1032077414344.asia-south2.run.app)**
+<p align="center">
+  <a href="https://medical-chatbot-1032077414344.asia-south2.run.app">
+    <img src="https://img.shields.io/badge/Launch_Live_App-10B981?style=for-the-badge&logo=googlecloud&logoColor=white" alt="Launch Live Application" />
+  </a>
+  <img src="https://img.shields.io/badge/Python-3.12-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.12" />
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask" />
+  <img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain" />
+  <img src="https://img.shields.io/badge/Pinecone-000000?style=for-the-badge&logo=pinecone&logoColor=white" alt="Pinecone" />
+  <img src="https://img.shields.io/badge/Google_Cloud_Run-4285F4?style=for-the-badge&logo=google-cloud&logoColor=white" alt="Google Cloud Run" />
+  <a href="LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge" alt="MIT License" />
+  </a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/chat-medical-answer.png" alt="Medical RAG Chatbot answering a health question on the live application" width="880" />
+</p>
+
+> **Disclaimer:** Educational use only, not medical advice.
+
+</div>
 
 ---
 
