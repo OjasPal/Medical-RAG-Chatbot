@@ -67,11 +67,22 @@ flowchart TD
 
 ## 📚 Dataset & Ingestion
 
-This RAG chatbot is indexed using content from ***The Gale Encyclopedia of Medicine (2nd Edition)***, edited by Jacqueline L. Longe (Gale Group).
+This RAG chatbot is indexed using **Volume 1 (A–B)** of ***The Gale Encyclopedia of Medicine (2nd Edition)***, edited by Jacqueline L. Longe (Gale Group), loaded from `data/Medical_book.pdf`.
 
-- **Source Material:** Multi-volume medical reference covering diseases, symptoms, tests, and treatments.
-- **Storage & Indexing:** Extracted text chunks are embedded using `BAAI/bge-small-en-v1.5` and stored in a vector index on **Pinecone**.
+- **Source Material:** Volume 1 (`A–B`) of the five-volume medical reference covering diseases, symptoms, diagnostic tests, and treatments.
+- **Storage & Indexing:** Extracted text chunks are embedded using `BAAI/bge-small-en-v1.5` and stored in a Serverless vector index (`medicalbot`) on **Pinecone**.
 - **Notice:** The raw source PDF is excluded from this repository to respect publisher copyright.
+
+### Ingestion Stats
+
+| Metric | Verified Value | Source in Repo |
+| :--- | :--- | :--- |
+| **Source Document** | *The Gale Encyclopedia of Medicine* (2nd Ed.), **Volume 1: A–B** (`data/Medical_book.pdf`) | `store_index.py`, `src/helper.py` |
+| **Page Count** | `637` pages | `trials.ipynb` (`len(extracted_data) == 637`) |
+| **Chunk Count** | `5,860` text chunks | `trials.ipynb` (`len(text_chunks) == 5860`) |
+| **Chunk Size / Overlap** | `500` characters / `20` characters (`RecursiveCharacterTextSplitter`) | `src/helper.py` (`text_split`) |
+| **Embedding Model & Dimension** | `BAAI/bge-small-en-v1.5` — `384` dimensions (`cosine` similarity) | `src/helper.py`, `store_index.py`, `trials.ipynb` |
+| **Top-k at Query Time** | `k = 2` | `app.py` (`search_kwargs={"k": 2}`) |
 
 ---
 
@@ -104,6 +115,9 @@ This RAG chatbot is indexed using content from ***The Gale Encyclopedia of Medic
 ```text
 Medical-RAG-Chatbot/
 │
+├── docs/
+│   └── screenshots/
+│       └── chat-medical-answer.png # Live application screenshot
 ├── src/
 │   ├── __init__.py
 │   ├── helper.py          # Data loaders, text splitters, & embedding downloads
@@ -116,13 +130,12 @@ Medical-RAG-Chatbot/
 ├── env.example             # Local environment template
 ├── .gitignore              # Excluded data, environments, and secrets
 ├── app.py                  # Core Flask server & lazy-loading RAG logic
-├── Dockerfile               # Container spec for Cloud Run
-├── LICENSE                  # Repository license
-├── README.md                # Project documentation
-├── requirements.txt         # Production Python dependencies
-├── store_index.py           # One-time script to chunk PDF and build Pinecone index
-├── template.py               # Project scaffolding / boilerplate generator
-└── trials.ipynb               # Notebook containing pipeline development trials
+├── Dockerfile              # Container spec for Cloud Run
+├── LICENSE                 # Repository license
+├── README.md               # Project documentation
+├── requirements.txt        # Production Python dependencies
+├── store_index.py          # One-time script to chunk PDF and build Pinecone index
+└── trials.ipynb            # Notebook containing pipeline development trials
 ```
 
 ---
