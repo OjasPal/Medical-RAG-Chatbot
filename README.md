@@ -30,39 +30,31 @@ An end-to-end, context-aware Medical Assistant powered by Retrieval-Augmented Ge
 
 ## 🏗️ Project Architecture
 
-```text
-                              +-------------------+
-                              |   User Request    |
-                              +---------+---------+
-                                        |
-                                        v
-                              +---------+---------+
-                              |  Flask Web Server |
-                              +---------+---------+
-                                        |
-                                        v
-                            +-----------+-----------+
-                            | Lazy Loading Pipeline |
-                            +-----------+-----------+
-                                        |
-                   +--------------------+--------------------+
-                   |                                         |
-                   v                                         v
- +-----------------+-----------------+     +-----------------+-----------------+
- |  BAAI/bge-small-en-v1.5 Embedding |     |  Pinecone Vector DB (k=2)         |
- +-----------------+-----------------+     +-----------------+-----------------+
-                   |                                         |
-                   +--------------------+--------------------+
-                                        |
-                                        v
-                              +---------+---------+
-                              |  LangChain LCEL   |
-                              +---------+---------+
-                                        |
-                                        v
-                              +---------+---------+
-                              |  Groq Inference   |
-                              +---------+---------+
+### 1. Offline Indexing Pipeline (`store_index.py` & `src/helper.py`)
+
+```mermaid
+flowchart LR
+    PDF["Source PDF: Gale Encyclopedia of Medicine Vol. 1 (data/Medical_book.pdf)"] --> Loader["DirectoryLoader + PyPDFLoader (637 pages)"]
+    Loader --> Splitter["RecursiveCharacterTextSplitter (chunk_size=500, overlap=20 -> 5,860 chunks)"]
+    Splitter --> Embed["HuggingFaceEmbeddings (BAAI/bge-small-en-v1.5, 384-dim)"]
+    Embed --> Pinecone[("Pinecone Serverless Index (medicalbot, cosine, aws/us-east-1)")]
+```
+
+### 2. Live Query & Conversational RAG Pipeline (`app.py` & `src/prompt.py`)
+
+```mermaid
+flowchart TD
+    User["User Medical Question"] --> Route["Flask POST /get Endpoint"]
+    Route --> Lazy["Lazy-Loaded RAG Chain (get_conversational_rag_chain)"]
+    Lazy --> QueryEmbed["HuggingFaceEmbeddings (BAAI/bge-small-en-v1.5)"]
+    QueryEmbed --> Retriever["Pinecone VectorStore Retriever (top-k, k=2)"]
+    Retriever --> Format["format_docs Context Formatter"]
+    Memory[("Session Memory: RunnableWithMessageHistory + ChatMessageHistory (POST /clear resets)")] <--> Prompt["ChatPromptTemplate (System Rules + History + User Input)"]
+    Format --> Prompt
+    Route --> Prompt
+    Prompt --> LLM["ChatGroq LLM (openai/gpt-oss-20b)"]
+    LLM --> Parser["StrOutputParser"]
+    Parser --> Response["Grounded Medical Response"]
 ```
 
 1. **User Query**: Input received via the Flask `/get` endpoint.
